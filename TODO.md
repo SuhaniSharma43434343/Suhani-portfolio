@@ -2,7 +2,10 @@
 
 ## Plan Breakdown
 - [x] 1. Confirm edit plan with user
-- [x] 2. Edit index.html about badge from "3+" to "2%"
-- [x] 3. Verify change and complete task
+- [x] 2. Create TODO.md with steps from approved plan
+- [x] 3. Edit index.html about badge from "3+" to "2+"
+- [x] 4. Update TODO.md progress
+- [x] 5. Verify change and complete task
 
-Updated: Plan approved, proceeding with step 2.
+Task completed: Badge updated from 3+ to 2+ years designing.
+
