@@ -364,10 +364,10 @@
 </nav>
 <!-- Mobile drawer -->
 <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
-  <a href="#about"   onclick="closeDrawer()">About</a>
-  <a href="#skills"  onclick="closeDrawer()">Skills</a>
-  <a href="#projects" onclick="closeDrawer()">Work</a>
-  <a href="#contact" class="nav-cta" onclick="closeDrawer()">Let's Talk</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Work</a>
+  <a href="#contact" class="nav-cta">Let's Talk</a>
 </div>
 
 <!-- HERO -->
@@ -441,7 +441,7 @@
         <p>"Good design is not just what it looks like. It's how it makes people feel, and how easily it lets them do what they came to do."</p>
       </div>
       <div class="about-socials">
-        <a class="social-pill" href="/cdn-cgi/l/email-protection#53203b32213e3220263b323d3a6760676013343e323a3f7d303c3e">
+        <a class="social-pill" href="mailto:sharmasuhani4343@gmail.com">
           <svg viewBox="0 0 24 24"><path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Email
         </a>
         <a class="social-pill" href="https://www.linkedin.com/in/suhani-sharma-5b2393283" target="_blank" rel="noopener">
@@ -632,10 +632,10 @@
   <div class="ghost-label" aria-hidden="true">HELLO</div>
   <div class="section-num reveal">04 — Contact</div>
   <h2 class="contact-big reveal">Let's build<br><em>something</em><br><span class="outline">great.</span></h2>
-  <a href="/cdn-cgi/l/email-protection#80f3e8e1f2ede1f3f5e8e1eee9b4b3b4b3c0e7ede1e9ecaee3efed" class="contact-email-link reveal"><span class="__cf_email__" data-cfemail="5d2e353c2f303c2e28353c3334696e696e1d3a303c3431733e3230">[email&#160;protected]</span> ↗</a>
+  <a href="mailto:sharmasuhani4343@gmail.com" class="contact-email-link reveal">sharmasuhani4343@gmail.com ↗</a>
   <div class="contact-grid">
     <div class="reveal">
-      <a href="/cdn-cgi/l/email-protection#07746f66756a6674726f66696e3334333447606a666e6b2964686a" class="contact-method"><div class="method-icon">✉️</div> <span class="__cf_email__" data-cfemail="10637871627d71636578717e792423242350777d71797c3e737f7d">[email&#160;protected]</span></a>
+      <a href="mailto:sharmasuhani4343@gmail.com" class="contact-method"><div class="method-icon">✉</div> sharmasuhani4343@gmail.com</a>
       <a href="https://www.linkedin.com/in/suhani-sharma-5b2393283" target="_blank" rel="noopener" class="contact-method"><div class="method-icon">💼</div> linkedin.com/in/suhani-sharma</a>
       <a href="https://github.com/SuhaniSharma43434343" target="_blank" rel="noopener" class="contact-method"><div class="method-icon">🐙</div> github.com/SuhaniSharma43434343</a>
     </div>
@@ -672,29 +672,42 @@
   <div class="footer-copy">© 2025 · UI/UX &amp; Product Designer · Designed with intention</div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
   // HAMBURGER MENU
   const hamburger = document.getElementById('hamburger');
   const drawer    = document.getElementById('nav-drawer');
+  const navbar    = document.getElementById('navbar');
   function closeDrawer() {
     hamburger.classList.remove('open');
     hamburger.setAttribute('aria-expanded','false');
     drawer.classList.remove('open');
     drawer.setAttribute('aria-hidden','true');
-    document.body.style.overflow = '';
-    document.body.style.position = '';
+    document.body.classList.remove('menu-open');
   }
   hamburger.addEventListener('click', () => {
     const isOpen = hamburger.classList.toggle('open');
     hamburger.setAttribute('aria-expanded', isOpen);
     drawer.classList.toggle('open', isOpen);
     drawer.setAttribute('aria-hidden', !isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-    if(isOpen) document.body.style.position = 'fixed';
-    else document.body.style.position = '';
+    document.body.classList.toggle('menu-open', isOpen);
   });
   // close drawer on escape
   document.addEventListener('keydown', e => { if(e.key==='Escape') closeDrawer(); });
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      closeDrawer();
+      if(link.getAttribute('href') === '#') {
+        window.scrollTo({ top:0, behavior:'smooth' });
+        return;
+      }
+      const target = document.querySelector(link.getAttribute('href'));
+      if(!target) return;
+      const offset = navbar ? navbar.offsetHeight + 12 : 0;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior:'smooth' });
+    });
+  });
 
   // CUSTOM CURSOR (desktop only)
   const dot  = document.getElementById('cur-dot');
@@ -728,7 +741,6 @@
   setTimeout(typeLoop,1200);
 
   // NAV + BACK TO TOP
-  const navbar  = document.getElementById('navbar');
   const backTop = document.getElementById('back-top');
   window.addEventListener('scroll',()=>{
     navbar.classList.toggle('scrolled',window.scrollY>40);
@@ -773,12 +785,32 @@
     track.scrollTo({left:52+i*cardW(),behavior:'smooth'})));
 
   // drag to scroll
-  let drag=false,dragX,dragScroll,dragMoved=false;
-  track.addEventListener('mousedown',e=>{drag=true;dragMoved=false;dragX=e.pageX;dragScroll=track.scrollLeft;track.style.userSelect='none'});
-  window.addEventListener('mousemove',e=>{if(!drag)return;dragMoved=true;track.scrollLeft=dragScroll-(e.pageX-dragX)});
-  window.addEventListener('mouseup',()=>{drag=false;track.style.userSelect=''});
-  cards.forEach(c=>c.addEventListener('click',()=>{
-    if(dragMoved)return;
+  let drag=false,dragX=0,dragScroll=0,dragMoved=false;
+  const isTouchDevice = window.matchMedia('(pointer:coarse)').matches;
+  track.addEventListener('pointerdown',e=>{
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    drag=true;
+    dragMoved=false;
+    dragX=e.clientX;
+    dragScroll=track.scrollLeft;
+    track.style.userSelect='none';
+  });
+  window.addEventListener('pointermove',e=>{
+    if(!drag) return;
+    const delta = e.clientX - dragX;
+    if(Math.abs(delta) > 6) dragMoved = true;
+    track.scrollLeft = dragScroll - delta;
+  });
+  window.addEventListener('pointerup',()=>{
+    drag=false;
+    track.style.userSelect='';
+  });
+  window.addEventListener('pointercancel',()=>{
+    drag=false;
+    track.style.userSelect='';
+  });
+  cards.forEach(c=>c.addEventListener('click',e=>{
+    if(dragMoved || isTouchDevice) return;
     const h=c.dataset.href;
     if(h&&h!=='#')window.open(h,'_blank','noopener');
   }));
