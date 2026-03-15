@@ -18,6 +18,7 @@
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;font-size:16px}
     body{font-family:var(--sans);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body.menu-open{overflow:hidden}
 
     /* CURSOR */
     #cur-dot{width:10px;height:10px;background:var(--sage);border-radius:50%;position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);transition:width .3s var(--ease-out),height .3s var(--ease-out),background .3s;mix-blend-mode:multiply}
@@ -153,7 +154,7 @@
     .projects-track-wrap{position:relative}
     .projects-track-wrap::before{content:'';position:absolute;top:0;left:0;bottom:0;width:60px;background:linear-gradient(to left,transparent,var(--white));pointer-events:none;z-index:2}
     .projects-track-wrap::after{content:'';position:absolute;top:0;right:0;bottom:0;width:120px;background:linear-gradient(to right,transparent,var(--white));pointer-events:none;z-index:2}
-    .projects-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-behavior:smooth;padding-bottom:12px;cursor:grab}
+    .projects-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-behavior:smooth;padding-bottom:12px;cursor:grab;touch-action:pan-x}
     .projects-track:active{cursor:grabbing}
     .projects-track::-webkit-scrollbar{display:none}
     .carousel-dots{display:flex;gap:8px}
@@ -235,7 +236,7 @@
     .reveal-delay-3{transition-delay:.32s}
 
     /* HAMBURGER MENU */
-    .nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;z-index:200}
+    .nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;z-index:200;position:relative}
     .nav-hamburger span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px;transition:transform .3s,opacity .3s,background .3s}
     nav.scrolled .nav-hamburger span{background:var(--dark)}
     .nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -285,6 +286,7 @@
       .projects-header{flex-direction:column;align-items:flex-start;gap:16px}
       .projects-h2{font-size:clamp(1.8rem,4vw,3rem)}
       .project-card{flex:0 0 300px}
+      .project-figma-btn{opacity:1;transform:translateY(0);pointer-events:all}
       #contact{padding:80px 28px}
       .contact-big{font-size:clamp(2.4rem,5vw,4.5rem)}
       .contact-email-link{font-size:1rem}
